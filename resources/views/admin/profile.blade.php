@@ -12,7 +12,7 @@
         <x-sidebar />
 
         <div class="content profile-content">
-            <form action="{{ route('profile.update') }}" method="POST" class="form-card">
+            <form action="{{ route('profile.update') }}" method="POST" id="profileForm" class="form-card">
                 @csrf
                 @method('PUT')
                 <h3>Profil</h3>
@@ -63,7 +63,7 @@
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <button type="submit" class="btn-profile" onclick="return confirm('Konfirmasi simpan perubahan profil?')">Simpan</button>
+                    <button type="submit" class="btn-profile">Simpan</button>
                     @if (session('success'))
                         <span style="color: #10B981; font-size: 12px;">{{ session('success') }}</span>
                     @elseif ($errors->any())
@@ -71,6 +71,24 @@
                     @endif
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div id="editModal" class="confirm-overlay" aria-hidden="true">
+        <div class="confirm-box">
+            <div class="confirm-icon">
+                <img src="{{ asset('images/icons/edit2.svg') }}" alt="">
+            </div>
+            <div class="confirm-text">
+                <h3>Konfirmasi Edit</h3>
+                <p id="editConfirmMessage">Anda yakin ingin menyimpan perubahan profil ini?</p>
+            </div>
+
+            <div class="confirm-actions">
+                <button type="button" class="btn-cancel" onclick="closeEditModal()">Batal</button>
+                
+                <button type="button" id="confirmEditBtn" class="btn-danger">Konfirmasi</button>
+            </div>
         </div>
     </div>
 </body>

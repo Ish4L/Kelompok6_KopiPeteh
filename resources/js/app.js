@@ -355,12 +355,6 @@ document.addEventListener('click', (e) => {
     }
 });
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        window.closeDeleteModal();
-    }
-});
-
 // Overlay Detail Order
 const orderDetailModal = document.getElementById('orderDetailModal');
 
@@ -424,6 +418,52 @@ if (orderDetailModal) {
         }
     });
 }
+
+// Overlay konfirmasi edit profil
+window.openEditModal = function () {
+    const modal = document.getElementById('editModal');
+    if (modal) {
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+};
+
+window.closeEditModal = function () {
+    const modal = document.getElementById('editModal');
+    if (modal) {
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const profileForm = document.getElementById('profileForm');
+    const editModal = document.getElementById('editModal');
+    const confirmEditBtn = document.getElementById('confirmEditBtn');
+
+    if (!profileForm || !editModal) return;
+
+    profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!profileForm.reportValidity()) return;
+
+        window.openEditModal();
+    });
+
+    confirmEditBtn?.addEventListener('click', () => {
+        confirmEditBtn.disabled = true;
+        window.closeEditModal();
+        triggerProgress();
+        profileForm.submit();
+    });
+
+    editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) {
+            window.closeEditModal();
+        }
+    });
+});
 
 // Overlay notification logout
 window.openLogoutModal = function () {

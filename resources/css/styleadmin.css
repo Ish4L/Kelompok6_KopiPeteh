@@ -1189,6 +1189,29 @@ h3{
     }
 }
 
+#editModal {
+    img {
+        /* width: 30px; */
+    }
+
+    .btn-cancel {
+        border: 1px solid #FFFFFF;
+        background: transparent;
+        color: #FFFFFF;
+    }
+
+    .btn-danger {
+        width: 35%;
+        border: none;
+        background: #FFFFFF;
+        color: #46342F;
+    }
+
+    .btn-danger:hover {
+        opacity: .8;
+    }
+}
+
 .success-notification {
     position: fixed;
     top: 24px;
