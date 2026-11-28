@@ -67,3 +67,4 @@
 </div>
 
 <x-success-notification />
+<x-error-notification />

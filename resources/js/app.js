@@ -980,7 +980,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Notifikasi success
-// Notifikasi sukses dengan progress bar mundur
 let successNotifTimer = null;
 
 window.closeSuccessNotification = function () {
@@ -1028,5 +1027,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (notif && notif.dataset.autoShow === 'true') {
         window.showSuccessNotification();
+    }
+});
+
+// Notifikasi error
+let errorNotifTimer = null;
+
+window.closeErrorNotification = function () {
+    const notif = document.getElementById('errorNotification');
+    if (!notif) return;
+
+    clearTimeout(errorNotifTimer);
+    notif.classList.add('hide');
+};
+
+window.showErrorNotification = function (message, duration = 4000) {
+    const notif = document.getElementById('errorNotification');
+    const textEl = document.getElementById('errorNotificationText');
+    const progressEl = document.getElementById('errorNotificationProgress');
+    if (!notif || !textEl || !progressEl) return;
+
+    clearTimeout(errorNotifTimer);
+
+    if (message) {
+        textEl.textContent = message;
+    }
+
+    if (notif.classList.contains('hide')) {
+        requestAnimationFrame(() => {
+            notif.classList.remove('hide');
+        });
+    }
+
+    progressEl.style.transition = 'none';
+    progressEl.style.width = '100%';
+    progressEl.getBoundingClientRect();
+    progressEl.style.transition = `width ${duration}ms linear`;
+    progressEl.style.width = '0%';
+
+    errorNotifTimer = setTimeout(() => {
+        window.closeErrorNotification();
+    }, duration);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const notif = document.getElementById('errorNotification');
+    const closeBtn = document.getElementById('closeErrorNotification');
+
+    closeBtn?.addEventListener('click', window.closeErrorNotification);
+
+    if (notif && notif.dataset.autoShow === 'true') {
+        window.showErrorNotification();
     }
 });

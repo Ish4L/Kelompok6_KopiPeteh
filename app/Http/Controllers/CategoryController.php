@@ -65,7 +65,7 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         if ($category->products()->withTrashed()->exists()) {
-            return redirect()->route('category')->with('error', 'Kategori masih digunakan oleh produk (termasuk arsip riwayat)');
+            return redirect()->route('category')->with('error', 'Kategori masih digunakan oleh produk (termasuk data pesanan)');
         }
 
         $category->delete();

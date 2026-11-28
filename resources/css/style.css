@@ -1452,6 +1452,86 @@ body {
     opacity: .2;
 }
 
+.error-notification {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    overflow: hidden;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 25px 22px;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 12px;
+    background: #FEF7C5;
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                visibility 0s linear 0s;
+
+    img {
+        width: 45px;
+    }
+}
+
+.error-notification.hide {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(calc(100% + 40px));
+    pointer-events: none;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                visibility 0s linear 0.35s;
+}
+
+.error-text {
+    width: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    span {
+        font-weight: 500;
+        font-size: 1rem;
+    }
+
+    p {
+        opacity: .6;
+        font-size: .8rem;
+        text-align: justify;
+    }
+}
+
+.close-error-notification {
+    border: none;
+    background: transparent;
+    opacity: .3;
+    transition: .3s ease;
+
+    img {
+        width: 20px;
+        cursor: pointer;
+    }
+}
+
+.close-error-notification:hover {
+    opacity: .2;
+}
+
+.error-notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: #D97706;
+}
+
 #nprogress .bar {
     background: #654137 !important;
     height: 5px !important;
