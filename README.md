@@ -73,7 +73,6 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
    ```
    git clone https://github.com/ish4l/kelompok6_kopipeteh.git
    cd kelompok6_kopipeteh
-   
    ```
 
 2. **Install dependency**
@@ -81,7 +80,6 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
    ```
    composer install
    npm install
-   
    ```
 
 3. **Konfigurasi environment**
@@ -90,28 +88,24 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
 
      ```
      cp .env.example .env
-     
      ```
 
    * Buat *application key* baru:
 
      ```
      php artisan key:generate
-     
      ```
 
    * Atur koneksi database pada file `.env` (seperti `DB_CONNECTION` dan `DB_DATABASE`). Jika menggunakan SQLite, cukup buat file databasenya:
 
      ```
      touch database/database.sqlite
-     
      ```
 
 4. **Jalankan migration dan seeder database** Perintah ini akan membuat tabel yang dibutuhkan sekaligus mengisi data awal (akun admin, kategori produk, dan contoh produk):
 
    ```
    php artisan migrate --seed
-   
    ```
 
 5. **Buat symbolic link untuk storage**
@@ -119,21 +113,18 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
 
    ```
    php artisan storage:link
-   
    ```
 
 6. **Build aset frontend**
 
    ```
    npm run build
-   
    ```
 
 7. **Jalankan server lokal**
 
    ```
    php artisan serve
-   
    ```
 
    Aplikasi dapat diakses melalui `http://127.0.0.1:8000`.
